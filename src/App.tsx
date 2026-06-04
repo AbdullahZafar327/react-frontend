@@ -33,12 +33,12 @@ function App() {
   }>(null)
 
   useEffect(() => {
-    fetch('/menu')
+    fetch(`${import.meta.env.VITE_API_URL}/menu`)
       .then((response) => response.json())
       .then((data: Pizza[]) => setPizzas(data))
       .catch(() => setStatus('Unable to load the pizza menu right now.'))
 
-    fetch('/reservations')
+    fetch(`${import.meta.env.VITE_API_URL}/reservations`)
       .then((response) => response.json())
       .then((data: { reservations?: Reservation[] }) => setReservations(data.reservations ?? []))
       .catch(() => setReservations([]))
@@ -81,7 +81,7 @@ function App() {
       return
     }
 
-    const response = await fetch('/order', {
+    const response = await fetch(`${import.meta.env.VITE_API_URL}/order`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
